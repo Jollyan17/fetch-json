@@ -19,3 +19,20 @@ function buildUrl(base, params) {
 }
 
 // your code
+
+function buildUrl(base, params) {
+  const pairs = Object.entries(params).map((pair) => pair[0] + "=" + pair[1]);
+
+  return pairs.length === 0 ? base : base + "?" + pairs.join("&");
+}
+
+async function main() {
+  const url = buildUrl(API + "/todos", { userId: 2, completed: true, _limit: 3 });
+  const response = await fetch(url);
+  const todos = await response.json();
+
+  console.log(todos.length);
+  console.log(todos.every(todo => todo.completed === true));
+}
+
+main();

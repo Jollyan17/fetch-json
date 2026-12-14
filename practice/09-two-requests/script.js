@@ -22,3 +22,20 @@ async function getJson(url) {
 }
 
 // your code
+
+async function main() {
+  try {
+    const [post, users] = await Promise.all([
+      getJson(API + "/posts/1"),
+      getJson(API + "/users"),
+    ]);
+
+    const author = users.find(user => user.id === post.userId);
+    console.log("Author of post 1: " + author.name);
+  } catch (error) {
+    console.log("Error: " + error.message);
+  }
+}
+
+main(); 
+

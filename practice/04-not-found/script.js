@@ -13,3 +13,31 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+
+async function main() {
+  const res = await fetch(API + "/posts/999999");
+  console.log(res.status);
+  console.log(res.ok);
+  if (!res.ok) {
+    console.log("Not found");
+  }
+}
+
+main();
+
+// 
+
+async function main() {
+  try {
+    const res = await fetch(API + "/posts/999999");
+    console.log(res.status);
+    console.log(res.ok);
+    if (!res.ok) {
+      throw new Error("Not found");
+    }
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+main();

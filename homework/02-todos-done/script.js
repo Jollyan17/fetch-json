@@ -11,3 +11,13 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+
+async function main() {
+  const response = await fetch(API + "/todos?userId=1");
+  const todos = await response.json();
+
+  const done = todos.filter(todo => todo.completed === true);
+  console.log("Done: " + done.length + " of " + todos.length);
+}
+
+main();

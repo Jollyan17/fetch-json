@@ -8,6 +8,12 @@
 // Expected result:
 // 100
 
-const API = "https://jsonplaceholder.typicode.com";
+const API_URL = "https://jsonplaceholder.typicode.com";
 
-// your code
+async function getPosts() {
+  const response = await fetch(API_URL + "/posts");
+  const posts = await response.json();
+  console.log(posts.length);
+}
+
+getPosts();
